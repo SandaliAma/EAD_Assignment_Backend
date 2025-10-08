@@ -1,0 +1,6 @@
+@EVStationAPI_HostAddress = http://localhost:5012
+
+GET {{EVStationAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
