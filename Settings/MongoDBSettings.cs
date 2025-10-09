@@ -5,6 +5,7 @@
 
 namespace EVStationAPI.Settings
 {
+    /// Stores database connection parameters for the application
     public class MongoDBSettings
     {
         public string ConnectionString { get; set; } = string.Empty;

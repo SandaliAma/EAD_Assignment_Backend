@@ -9,6 +9,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EVStationAPI.Models
 {
+    /// Represents an electric vehicle charging station with details about
+    /// location, capacity, availability, and operational status
     public class Station
     {
         [BsonId]

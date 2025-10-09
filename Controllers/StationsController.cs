@@ -26,6 +26,7 @@ namespace EVStationAPI.Controllers
         [HttpGet]
         public async Task<ActionResult<List<Station>>> GetAll()
         {
+            // Retrieves all stations from the database
             try
             {
                 var stations = await _stationService.GetAllAsync();
@@ -42,6 +43,7 @@ namespace EVStationAPI.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Station>> GetById(string id)
         {
+            // Retrieves a specific station by its unique identifier
             try
             {
                 var station = await _stationService.GetByIdAsync(id);
@@ -64,6 +66,7 @@ namespace EVStationAPI.Controllers
         {
             try
             {
+                // Creates a new station with validation for available slots
                 if (!ModelState.IsValid)
                 {
                     return BadRequest(ModelState);
@@ -88,6 +91,7 @@ namespace EVStationAPI.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult> Update(string id, [FromBody] Station station)
         {
+            // Updates an existing station with validation and existence checks
             try
             {
                 if (!ModelState.IsValid)
@@ -127,6 +131,7 @@ namespace EVStationAPI.Controllers
         [HttpDelete("{id}")]
         public async Task<ActionResult> Delete(string id)
         {
+            // Deletes a station by its ID after checking existence
             try
             {
                 var existingStation = await _stationService.GetByIdAsync(id);
@@ -157,6 +162,7 @@ namespace EVStationAPI.Controllers
         {
             try
             {
+                // Toggles the operational status of a station (active/inactive)
                 var success = await _stationService.ToggleStatusAsync(id);
 
                 if (success)
